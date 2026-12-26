@@ -274,9 +274,9 @@ function ligne({id,r,autre,g}){
 const u=auth.currentUser.uid;rels[autre]={id,r};if(!g||(r.etat==='bloque'&&r.par!==u))return;
 const l=document.createElement('div'),rond=document.createElement('span'),t=document.createElement('span'),p=document.createElement('small'),ref=doc(db,'relations',id);
 l.className='ligne';rond.className='rond';avatar(rond,g);t.textContent=g.nom;p.textContent=joli(g.pseudo);t.append(p);l.append(rond,t);
-if(r.etat==='ok'&&r.dernierPar&&r.dernierPar!==u&&r.dernier.toMillis()>vu(id)){const n=document.createElement('b');n.className='neuf';n.textContent='● Nouveau';l.append(n)}
+
 if(r.etat==='ok'){const mini=document.createElement('button'),a=document.createElement('span'),n=document.createElement('small');a.className='rond';avatar(a,g);n.textContent=g.nom.split(' ')[0];mini.append(a,n);mini.onclick=()=>l.click();$('bande').append(mini);
-getDocs(query(collection(db,'chats',id,'messages'),orderBy('date','desc'),limit(1))).then(x=>{const m=x.docs[0]?.data();if(!m)return;p.textContent=m.image?'🖼️ Photo':m.texte;
+getDocs(query(collection(db,'chats',id,'messages'),orderBy('date','desc'),limit(10))).then(x=>{const nb=x.docs.filter(d=>d.data().uid!==u&&d.data().date?.toMillis()>vu(id)).length;if(nb){const b=document.createElement('em');b.textContent=nb>9?'9+':nb;b.style.cssText='margin-left:auto;align-self:flex-end;background:#1565d8;color:#fff;font-style:normal;border-radius:12px;padding:2px 9px;font-size:.75rem';l.append(b)}const m=x.docs[0]?.data();if(!m)return;p.textContent=m.image?'🖼️ Photo':m.texte;
 const h=document.createElement('time');h.textContent=m.date?.toDate().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})||'';l.append(h)}).catch(()=>{})}
 if(r.etat==='ok')l.onclick=()=>ouvrir(['chats',id,'messages'],g.nom+' 🔒',g,{ref,autre});
 else if(r.etat==='bloque')l.append(bouton('Débloquer',async()=>{await deleteDoc(ref);accueil()}));
