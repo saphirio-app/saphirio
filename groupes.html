@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TexteMeGee</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:600px;padding:14px;font:17px/1.4 system-ui,sans-serif;background:#fff;color:#14213d;color-scheme:light}
+h1{margin:4px 0 12px;font-size:1.9rem;color:#1565d8}
+input,button{font:inherit;border:0;outline:0}
+input{background:#f0f3f9;border-radius:26px;padding:14px 18px}
+input:focus{box-shadow:0 0 0 2px #1565d8}
+button{background:linear-gradient(135deg,#2d87f5,#124bb9);color:#fff;border-radius:26px;padding:13px 22px;font-weight:600;transition:transform .15s}
+button:active{transform:scale(.96)}
+[hidden]{display:none!important}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}}
+#login,#choixpseudo,#discussions,#reglages{animation:monte .35s ease-out}
+#login,#choixpseudo,#reglages{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#login input,#login button,#choixpseudo input{width:100%}
+#bascule{background:#e8f0fe;color:#1565d8}
+#login h2,#login p{margin:0}
+.logo{width:110px;border-radius:28px;box-shadow:0 10px 25px #1565d855}
+#accueil{padding-bottom:110px}
+#cherche{width:100%;margin:6px 0}
+.ligne{display:flex;align-items:center;gap:14px;width:100%;padding:11px 6px;background:none;color:#14213d;text-align:left;border-radius:18px;animation:monte .3s ease-out}
+.ligne:active{background:#e8f0fe}
+.ligne small{display:block;color:#7a849c;font-weight:400}
+.rond{flex:0 0 56px;height:56px;border-radius:50%;border:3px solid #f46a60;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;overflow:hidden;background:#fff;color:#14213d}
+.rond img{width:100%;height:100%;object-fit:cover}
+#mienne{flex:none;width:140px;height:140px;font-size:48px}
+#photo{display:none}
+.choisir{background:#e8f0fe;color:#1565d8;border-radius:26px;padding:13px 22px;font-weight:600}
+nav{position:fixed;left:12px;right:12px;bottom:12px;max-width:576px;margin:auto;display:flex;background:#fff;border-radius:30px;padding:6px;box-shadow:0 6px 24px #0002}
+nav button{flex:1;background:none;color:#8a93a8;padding:6px;font-size:.85rem}
+nav button.actif{background:#e8f0fe;color:#1565d8}
+.enchat h1{display:none}
+#chat{position:fixed;inset:0;max-width:600px;margin:auto;display:flex;flex-direction:column;background:#eef2fa;animation:monte .25s ease-out}
+.haut{display:flex;align-items:center;gap:10px;padding:10px;background:#fff;box-shadow:0 2px 10px #0001}
+.haut .rond{flex-basis:44px;height:44px;font-size:18px}
+#retour{background:none;color:#1565d8;font-size:1.6rem;padding:4px 10px}
+#liste{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:12px}
+.m{align-self:flex-start;flex-shrink:0;max-width:80%;margin:3px 0;padding:9px 14px;background:#fff;border-radius:20px 20px 20px 5px;box-shadow:0 1px 3px #0001;overflow-wrap:anywhere;white-space:pre-wrap}
+.m.moi{align-self:flex-end;background:linear-gradient(135deg,#2d87f5,#124bb9);color:#fff;border-radius:20px 20px 5px 20px}
+.m b{display:block;font-size:.8em;color:#e8590c}.m.moi b{display:none}
+.m small{display:block;text-align:right;font-size:.68em;opacity:.65}
+.m:last-child{animation:monte .25s ease-out}
+#envoi{display:flex;gap:8px;padding:10px;background:#fff}
+#texte{flex:1;min-width:0}
+#envoi button{width:52px;height:52px;border-radius:50%;padding:0;font-size:1.3rem}
+.haut{flex-wrap:wrap}#actions{margin-left:auto}#actions button,.ligne button{padding:7px 12px;font-size:.8rem}.ligne button{margin-left:auto}.ligne button+button{margin-left:0}
+.neuf{margin-left:auto;color:#f46a60;font-size:.85rem}
+#joindre{align-self:center;font-size:1.5rem;padding:4px}
+.m .photo{display:block;max-width:100%;max-height:320px;border-radius:12px}
+#supprimer{background:#d62f2f}#confmdp{width:100%}
+body{background:#f7f9fd}
+h1{display:flex;align-items:center;gap:8px;font-size:1.35rem;color:#1565d8}h1 img{width:34px;border-radius:9px}
+.titre{font-size:2rem;margin:8px 0;color:#0b1b3f}
+#discussions,#reglages{animation:monte .3s ease-out}
+.ligne{background:#fff;margin:8px 0;padding:11px;border-radius:18px;box-shadow:0 2px 10px #1565d814}
+.rond{border:0;background:#dbe8fd;color:#1565d8}
+#cherche{background:#fff;border:1px solid #dde5f3}
+#cherche,#confmdp{box-shadow:none}
+#ajouter{width:100%;margin-bottom:8px}
+#reglages{background:#fff;border-radius:24px;padding:20px;box-shadow:0 2px 14px #1565d814}
+#chat{background:#eef3fc}
+.m.moi{background:#1565d8}
+#sortir{background:#e8f0fe;color:#1565d8;width:100%}#supprimer{width:100%;background:#fdecec;color:#d62f2f}
+body{background:#fff}
+.titre{font-size:2.1rem;margin:10px 0 0}#compte{color:#6b7690}
+#filtre{width:100%;margin:10px 0;background:#f3f6fc;border:1px solid #e3e9f5;border-radius:14px;box-shadow:none}
+#bande{display:flex;gap:12px;overflow-x:auto;padding:4px 0}
+#bande button{background:none;color:#0b1b3f;padding:0;font-weight:400;text-align:center}
+#bande .rond{display:flex;flex:none;width:60px;height:60px;margin:auto;border:2px solid #1565d8;padding:0}#bande small{display:block}
+.ligne{margin:0;border-radius:0;box-shadow:none;border-bottom:1px solid #edf0f7;padding:12px 2px}
+.ligne span:not(.rond){min-width:0;flex:1;font-weight:600}
+.ligne small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ligne time{font-size:.75rem;color:#6b7690;align-self:flex-start}
+#reglages{box-shadow:none;padding:0}
+nav{left:0;right:0;bottom:0;border-radius:0;box-shadow:0 -1px 0 #e3e9f5}
+nav button.actif{background:none}
+.haut{border-bottom:1px solid #e3e9f5}
+.m{border-radius:16px}.m.moi{border-radius:16px}
+#outils{margin-left:auto;display:flex}#outils button{background:none;color:#1565d8;padding:4px 10px;font-size:1.4rem}
+h1{font-size:1.25rem}
+#bande small{font-size:.75rem;white-space:nowrap}
+nav button{font-size:.75rem;padding:6px 0}
+.haut{gap:8px;flex-wrap:wrap;padding:10px 6px}#retour{font-size:2rem;padding:0 6px}
+#titre{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chat .bt{background:none;color:#1565d8;padding:4px 6px;font-size:1.1rem}#actions{flex-basis:100%;text-align:right}
+.jour{align-self:center;background:#fff;border-radius:12px;padding:4px 14px;margin:8px;font-size:.75rem;flex-shrink:0}
+#liste .m{position:relative}#liste .m:not(.moi){margin-left:40px;max-width:75%}
+.mini{position:absolute;left:-40px;bottom:0;width:32px;height:32px;border-radius:50%;background:#dbe8fd;color:#1565d8;display:flex;align-items:center;justify-content:center;font-weight:700}
+#envoi #micro{flex:none;width:34px;height:40px;background:none;color:#1565d8}#chat .bt{width:auto}
+#texte{background:#fff;border:1px solid #e3e9f5}#envoi{align-items:center;gap:4px}#envoi button[aria-label="Envoyer"]{flex:none;width:46px;height:46px;background:#1565d8;color:#fff}
+#reglages{padding:0;gap:8px;background:none}#reglages h2{font-size:1.1rem;margin:0}
+.carte{width:100%;display:flex;flex-direction:column;align-items:center;padding:16px;border:1px solid #e3e9f5;border-radius:18px}
+.carte #mienne{width:96px;height:96px;font-size:36px}.carte p{margin:0;color:#1565d8}.dispo{color:#16a34a;font-size:.85rem}
+#reglages .rang{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid #e3e9f5;border-radius:14px;background:#fff;color:#0b1b3f;text-align:left;font-weight:600}
+.rang .txt{flex:1}.rang small{display:block;font-weight:400;color:#6b7690}#reglages .rang.rouge{color:#d62f2f}
+#zonesup{width:100%;display:flex;flex-direction:column;gap:8px}.version{color:#6b7690;font-size:.8rem}.version b{color:#1565d8}
+#q{width:100%;border:2px solid #1565d8;border-radius:14px;background:#fff}#fermerrech{background:none;color:#1565d8;padding:4px 8px;font-size:1.4rem}
+.astuce{background:#e8f0fe;border-radius:14px;padding:12px;font-size:.85rem}
+#annuaire h3{margin:14px 0 4px}#creation{display:flex;flex-direction:column;gap:8px;margin:8px 0}#creation[hidden]{display:none}#choix label{display:block;padding:8px}#nomgroupe{width:100%}
+</style>
+</head>
+<body>
+<h1><svg width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#1565d8"/><path d="M16 6a10 9.5 0 1 1-5 17.7L6 26l1.8-5.5A9.5 9.5 0 0 1 16 6z" fill="#fff"/><path d="M11 12h10M16 12v9" stroke="#1565d8" stroke-width="3" stroke-linecap="round"/></svg>TexteMeGee<span id="outils"><button id="ecrire" aria-label="Nouveau message">✎</button><button id="plus" aria-label="Paramètres">⋯</button></span></h1>
+<p id="info" aria-live="polite"></p>
+<div id="login">
+<img class="logo" src="icone-192.png" alt="">
+<h2 id="titreform">Inscription</h2>
+<input id="nom" placeholder="Votre nom" maxlength="40">
+<input id="email" type="email" placeholder="Adresse Gmail">
+<input id="mdp" type="password" placeholder="Mot de passe (6 caractères min.)">
+<input id="mdp2" type="password" placeholder="Confirmer le mot de passe">
+<button id="creer">S’inscrire</button>
+<button id="entrer" hidden>Se connecter</button>
+<p id="question">Vous avez déjà un compte ?</p>
+<button id="bascule">Connexion</button>
+</div>
+<div id="choixpseudo" hidden>
+<p>Choisissez votre identifiant (3 à 20 : lettres sans accent, chiffres ou _)</p>
+<input id="pseudo" placeholder="henrijoel" maxlength="20" autocapitalize="off">
+<button id="valider">Valider</button>
+</div>
+<div id="accueil" hidden>
+<div id="discussions">
+<h2 class="titre">Discussions</h2>
+<small id="compte"></small>
+<input id="filtre" placeholder="🔍 Rechercher un nom ou @identifiant">
+<div id="bande"></div>
+<button id="groupe" class="ligne"><span class="rond">👥</span>Groupe</button>
+<div id="contacts"></div>
+</div>
+<div id="annuaire" hidden><h2 class="titre">Contacts</h2>
+<button id="nouveaugroupe">+ Nouveau groupe</button>
+<div id="creation" hidden><input id="nomgroupe" placeholder="Nom du groupe" maxlength="40"><div id="choix"></div><button id="creergroupe">Créer le groupe</button></div>
+<h3>Groupes</h3><div id="groupes"></div><h3>Ajouter par numéro</h3>
+<input id="cherche" placeholder="Numéro à 9 chiffres" inputmode="numeric" maxlength="11">
+<button id="ajouter">Ajouter ce contact</button>
+</div>
+<div id="recherche" hidden>
+<p><button class="bt2" id="fermerrech">←</button> <b>Rechercher</b></p>
+<input id="q" placeholder="@identifiant, nom ou numéro" autocapitalize="off">
+<div id="resultats"></div>
+<p class="astuce">@ Astuce : tapez @ suivi de l’identifiant pour retrouver un contact rapidement.</p>
+</div>
+<div id="reglages" hidden>
+<h2>Paramètres</h2>
+<div class="carte"><label for="photo"><span class="rond" id="mienne"></span></label><b id="monnom"></b><p id="moi"></p><span class="dispo">● Disponible</span></div>
+<input id="photo" type="file" accept="image/*">
+<button class="rang" id="monid"><span>@</span><span class="txt">Mon identifiant<small id="handle">Choisir</small></span><span>›</span></button>
+<label class="rang" for="photo"><span>👤</span><span class="txt">Mon compte<small>Changer ma photo</small></span><span>›</span></label>
+<button class="rang" data-bientot><span>🔔</span><span class="txt">Notifications</span><span>›</span></button>
+<button class="rang" data-bientot><span>🛡️</span><span class="txt">Confidentialité et sécurité</span><span>›</span></button>
+<button class="rang" data-bientot><span>🌙</span><span class="txt">Apparence<small>Clair</small></span><span>›</span></button>
+<button class="rang" data-bientot><span>📁</span><span class="txt">Stockage et données</span><span>›</span></button>
+<button class="rang" data-bientot><span>❓</span><span class="txt">Aide et support</span><span>›</span></button>
+<button class="rang rouge" id="sortir"><span>↪️</span><span class="txt">Se déconnecter</span></button>
+<button class="rang rouge" id="ouvrirsup"><span>🗑️</span><span class="txt">Supprimer mon compte</span></button>
+<div id="zonesup" hidden><input id="confmdp" type="password" placeholder="Mot de passe (pour supprimer)"><button id="supprimer">Supprimer mon compte</button></div>
+<p class="version"><b>TexteMeGee</b><br>v1.0.0</p>
+</div>
+<nav><button id="ongletD" class="actif"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3c-4 0-7 2.600-7 6 0 1.800.9 3.400 2.300 4.500L3.500 17l4-2.100L9 15c4 0 7-2.600 7-6S13 3 9 3z"/><path opacity=".45" d="M17.500 9.500C17.300 13.600 13.800 16.500 9.500 16.600c1.200 1.500 3.200 2.400 5.500 2.400l1.500-.1 4 2.100-.8-3.500c1.400-1.100 2.300-2.600 2.300-4.400 0-1.500-1.700-2.900-4.500-3.600z"/></svg><br>Discussions</button><button id="ongletC"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-5 4-7 8.5-7s8.5 2 8.5 7z"/></svg><br>Contacts</button><button id="appels"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2A18 18 0 0 1 3 5c0-1 1-2 2-2z"/></svg><br>Appels</button><button id="ongletP"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M10.500 2.400a3 3 0 0 1 3 0l5.800 3.300a3 3 0 0 1 1.500 2.600v7.400a3 3 0 0 1-1.500 2.600l-5.800 3.300a3 3 0 0 1-3 0l-5.800-3.300a3 3 0 0 1-1.500-2.600V8.300a3 3 0 0 1 1.500-2.600zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><br>Paramètres</button></nav>
+</div>
+<div id="chat" hidden>
+<div class="haut"><button id="retour">‹</button><span class="rond" id="tete"></span><b id="titre"></b><span id="outilschat"><button class="bt" id="tel" aria-label="Appel">📞</button><button class="bt" id="video" aria-label="Vidéo">🎥</button><button class="bt" id="menu" aria-label="Options">⋯</button></span><span id="actions" hidden><button id="signaler">Signaler</button> <button id="bloquer">Bloquer</button></span></div>
+<div id="liste"></div>
+<form id="envoi"><label id="joindre" for="image">📎</label><input id="image" type="file" accept="image/*" hidden><input id="texte" placeholder="Écrire un message…" maxlength="1000" autocomplete="off"><button type="button" class="bt" id="micro" aria-label="Micro">🎤</button><button aria-label="Envoyer">➤</button></form>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,updateProfile,onAuthStateChanged,signOut,deleteUser,reauthenticateWithCredential,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,query,orderBy,limit,onSnapshot,serverTimestamp,updateDoc,doc,getDoc,getDocs,writeBatch,where,setDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({
+apiKey:"AIzaSyBds84XW-DLGUBV2XjMed3O3IYwfQffzfY",
+authDomain:"textemegee.firebaseapp.com",
+projectId:"textemegee",
+storageBucket:"textemegee.firebasestorage.app",
+messagingSenderId:"1021025183362",
+appId:"1:1021025183362:web:2fd8c915c68233ebff769b"});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+const info=t=>$('info').textContent=t;
+let stop;
+let inscription=true;
+function mode(i){inscription=i;['nom','mdp2','creer'].forEach(x=>$(x).hidden=!i);$('entrer').hidden=i;
+$('titreform').textContent=i?'Inscription':'Connexion';$('question').textContent=i?'Vous avez déjà un compte ?':'Pas encore de compte ?';
+$('bascule').textContent=i?'Connexion':'Inscription'}
+$('bascule').onclick=()=>{info('');mode(!inscription)};
+$('entrer').onclick=async()=>{try{info('');await signInWithEmailAndPassword(auth,$('email').value.trim(),$('mdp').value)}catch(e){info('Connexion impossible : vérifiez l’e-mail et le mot de passe.')}};
+$('creer').onclick=async()=>{
+const nom=$('nom').value.trim();if(!nom)return info('Écrivez votre nom.');
+if($('mdp').value!==$('mdp2').value)return info('Les deux mots de passe sont différents.');
+try{const {user}=await createUserWithEmailAndPassword(auth,$('email').value.trim(),$('mdp').value);
+await updateProfile(user,{displayName:nom});await sendEmailVerification(user);await signOut(auth);
+mode(false);info('Compte créé. Ouvrez le lien reçu par e-mail (voir aussi les spams), puis connectez-vous.')}
+catch(e){info('Erreur : '+e.code)}};
+$('sortir').onclick=()=>signOut(auth);
+$('supprimer').onclick=async()=>{
+const u=auth.currentUser,b=$('supprimer');
+try{await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,$('confmdp').value))}catch(e){return info('Écrivez votre mot de passe correct.')}
+if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer : tout supprimer';return info('Cette action est définitive.')}
+try{info('Suppression…');fermer();
+const effacer=async(...c)=>{const s=await getDocs(query(collection(db,...c),where('uid','==',u.uid)));for(const d of s.docs)await deleteDoc(d.ref)};
+await effacer('messages');
+for(const d of await mesGroupes()){await effacer('groupes',d.id,'messages');await updateDoc(d.ref,{membres:d.data().membres.filter(x=>x!==u.uid)})}
+const rel=await getDocs(query(collection(db,'relations'),where('membres','array-contains',u.uid)));
+for(const d of rel.docs){await effacer('chats',d.id,'messages');const r=d.data();if(r.etat!=='bloque'||r.par===u.uid)await deleteDoc(d.ref)}
+const moi=await getDoc(doc(db,'users',u.uid));
+if(moi.exists()){const lot=writeBatch(db);if(moi.data().handle)lot.delete(doc(db,'handles',moi.data().handle));lot.delete(doc(db,'pseudos',moi.data().pseudo));lot.delete(doc(db,'users',u.uid));await lot.commit()}
+await deleteUser(u);$('confmdp').value='';info('Votre compte a été supprimé.')}
+catch(e){info('Suppression interrompue : '+(e.code||e.message))}
+delete b.dataset.ok;b.textContent='Supprimer mon compte'};
+const ecran=n=>['login','choixpseudo','accueil','chat'].forEach(i=>$(i).hidden=i!==n);
+const plein=n=>document.body.classList.toggle('enchat',n);
+const fermer=()=>{if(stop)stop();stop=null;$('liste').innerHTML=''};
+let gens=[];
+onAuthStateChanged(auth,async u=>{
+fermer();plein(false);$('contacts').innerHTML='';gens=[];
+if(!u||!u.emailVerified)return ecran('login');
+info('');
+try{const moi=await getDoc(doc(db,'users',u.uid));
+if(moi.exists())accueil();else await creerNumero(u)}
+catch(e){ecran('login');info('Accès refusé : e-mail non invité ou problème de réseau.')}});
+const joli=n=>n.replace(/(\d{3})(?=\d)/g,'$1 ');
+async function creerNumero(u){
+for(let i=0;i<5;i++){const n=String(100000000+crypto.getRandomValues(new Uint32Array(1))[0]%900000000);
+try{const lot=writeBatch(db);lot.set(doc(db,'pseudos',n),{uid:u.uid});
+lot.set(doc(db,'users',u.uid),{pseudo:n,nom:(u.displayName||'Anonyme').slice(0,40)});
+await lot.commit();return accueil()}catch(e){}}
+info('Impossible de créer votre numéro. Actualisez la page.')}
+$('valider').onclick=async()=>{
+const p=$('pseudo').value.trim().toLowerCase().replace('@',''),u=auth.currentUser;
+if(!/^[a-z0-9_]{3,20}$/.test(p))return info('Identifiant non valide.');
+try{const lot=writeBatch(db);
+lot.set(doc(db,'pseudos',p),{uid:u.uid});
+lot.set(doc(db,'users',u.uid),{pseudo:p,nom:(u.displayName||'Anonyme').slice(0,40)});
+await lot.commit();info('');accueil()}
+catch(e){info('Identifiant déjà pris, essayez-en un autre.')}};
+function avatar(r,g){r.textContent='';
+if(g.photo){const i=document.createElement('img');i.src=g.photo;i.alt='';r.append(i)}else r.textContent=g.nom.charAt(0).toUpperCase()}
+$('photo').onchange=async()=>{const f=$('photo').files[0];if(!f)return;
+try{info('Envoi de la photo…');const img=await createImageBitmap(f),c=document.createElement('canvas'),m=Math.min(img.width,img.height);
+c.width=c.height=160;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);
+const photo=c.toDataURL('image/jpeg',0.7);
+await updateDoc(doc(db,'users',auth.currentUser.uid),{photo});avatar($('mienne'),{photo});
+const g=gens.find(x=>x.id===auth.currentUser.uid);if(g)g.photo=photo;info('Photo enregistrée ✅')}
+catch(e){info('Impossible d’enregistrer cette photo.')}
+$('photo').value=''};
+const bouton=(t,f)=>{const x=document.createElement('button');x.textContent=t;x.onclick=async()=>{try{await f()}catch(e){info('Action impossible.')}};return x};
+async function accueil(){
+fermer();plein(false);ecran('accueil');$('contacts').innerHTML='';
+const u=auth.currentUser;let etape='profil';
+try{const m=(await getDoc(doc(db,'users',u.uid))).data();$('moi').textContent=joli(m.pseudo);$('handle').textContent=m.handle?'@'+m.handle:'Choisir';$('monnom').textContent=m.nom;avatar($('mienne'),m);
+etape='liste des contacts';
+stop=onSnapshot(query(collection(db,'relations'),where('membres','array-contains',u.uid)),async s=>{
+const tour=++version;
+try{const liste=await Promise.all(s.docs.map(async d=>{const r=d.data({serverTimestamps:'estimate'}),autre=r.membres.find(x=>x!==u.uid);
+return {id:d.id,r,autre,g:(await getDoc(doc(db,'users',autre))).data()}}));
+if(tour!==version)return;
+liste.sort((x,y)=>(y.r.dernier?.toMillis()||0)-(x.r.dernier?.toMillis()||0));
+$('contacts').innerHTML='';$('bande').innerHTML='';
+const st=document.createElement('button'),sr=document.createElement('span'),sn=document.createElement('small');sr.className='rond';sr.textContent='+';sn.textContent='Ta story';st.append(sr,sn);st.onclick=bientot;$('bande').append(st);
+liste.forEach(ligne);$('compte').textContent=$('contacts').children.length+' conversations'}catch(e){info('Impossible de charger les contacts.')}},
+()=>info('Impossible de charger les contacts.'))
+}catch(e){info('Erreur ('+etape+') : '+(e.code||e.message))}}
+let version=0;
+const vu=id=>{try{return +localStorage.getItem('lu_'+id)||0}catch(e){return 0}};
+const marquer=(id,t)=>{try{if(t>vu(id))localStorage.setItem('lu_'+id,t)}catch(e){}};
+function ligne({id,r,autre,g}){
+const u=auth.currentUser.uid;rels[autre]={id,r};if(!g||(r.etat==='bloque'&&r.par!==u))return;
+const l=document.createElement('div'),rond=document.createElement('span'),t=document.createElement('span'),p=document.createElement('small'),ref=doc(db,'relations',id);
+l.className='ligne';rond.className='rond';avatar(rond,g);t.textContent=g.nom;p.textContent=joli(g.pseudo);t.append(p);l.append(rond,t);
+if(r.etat==='ok'&&r.dernierPar&&r.dernierPar!==u&&r.dernier.toMillis()>vu(id)){const n=document.createElement('b');n.className='neuf';n.textContent='● Nouveau';l.append(n)}
+if(r.etat==='ok'){const mini=document.createElement('button'),a=document.createElement('span'),n=document.createElement('small');a.className='rond';avatar(a,g);n.textContent=g.nom.split(' ')[0];mini.append(a,n);mini.onclick=()=>l.click();$('bande').append(mini);
+getDocs(query(collection(db,'chats',id,'messages'),orderBy('date','desc'),limit(1))).then(x=>{const m=x.docs[0]?.data();if(!m)return;p.textContent=m.image?'🖼️ Photo':m.texte;
+const h=document.createElement('time');h.textContent=m.date?.toDate().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})||'';l.append(h)}).catch(()=>{})}
+if(r.etat==='ok')l.onclick=()=>ouvrir(['chats',id,'messages'],g.nom+' 🔒',g,{ref,autre});
+else if(r.etat==='bloque')l.append(bouton('Débloquer',async()=>{await deleteDoc(ref);accueil()}));
+else if(r.de===u)p.textContent+=' · demande envoyée';
+else l.append(bouton('Accepter',async()=>{await updateDoc(ref,{etat:'ok'});accueil()}),bouton('Refuser',async()=>{await deleteDoc(ref);accueil()}));
+$('contacts').append(l)}
+$('ajouter').onclick=async()=>{
+const p=$('cherche').value.replace(/\D/g,''),u=auth.currentUser.uid;if(p.length!==9)return info('Écrivez les 9 chiffres du numéro.');
+try{const d=await getDoc(doc(db,'pseudos',p));if(!d.exists())return info('Aucun compte avec ce numéro.');
+const v=d.data().uid;if(v===u)return info('C’est vous 🙂');
+const membres=[u,v].sort();await setDoc(doc(db,'relations',membres.join('_')),{membres,de:u,etat:'attente'});
+$('cherche').value='';info('Demande envoyée ✅');accueil()}
+catch(e){info('Demande impossible (peut-être déjà envoyée).')}};
+let actuel;
+$('bloquer').onclick=async()=>{if(!confirmer($('bloquer')))return;
+try{await updateDoc(actuel.ref,{etat:'bloque',par:auth.currentUser.uid});accueil()}catch(e){info('Blocage impossible.')}};
+$('signaler').onclick=async()=>{if(!confirmer($('signaler')))return;
+try{await addDoc(collection(db,'signalements'),{de:auth.currentUser.uid,contre:actuel.autre,date:serverTimestamp()});$('signaler').textContent='Signalé ✅'}catch(e){info('Signalement impossible.')}};
+function confirmer(x){if(x.dataset.ok)return true;x.dataset.ok=1;x.textContent='Confirmer ?';return false}
+$('groupe').onclick=()=>ouvrir(['messages'],'Groupe');
+$('retour').onclick=accueil;
+const onglet=n=>[['discussions','ongletD'],['annuaire','ongletC'],['reglages','ongletP']].forEach(([v,o],i)=>{$(v).hidden=i!==n;$(o).className=i===n?'actif':''});
+$('ongletD').onclick=()=>onglet(0);$('ongletC').onclick=()=>onglet(1);$('ongletP').onclick=()=>onglet(2);
+const bientot=()=>alert('Bientôt disponible 🙂');
+$('appels').onclick=bientot;$('filtre').onfocus=()=>{$('filtre').blur();chercher()};
+async function mesGroupes(){const s=await getDocs(query(collection(db,'groupes'),where('membres','array-contains',auth.currentUser.uid)));return s.docs}
+async function voirGroupes(){try{const l=await mesGroupes();$('groupes').innerHTML='';if(!l.length)$('groupes').textContent='Aucun groupe.';
+l.forEach(d=>{const g=d.data(),c=document.createElement('button'),a=document.createElement('span'),t=document.createElement('span'),p=document.createElement('small');c.className='ligne';a.className='rond';a.textContent='👥';t.textContent=g.nom;p.textContent=g.membres.length+' membres';t.append(p);c.append(a,t);
+c.onclick=()=>ouvrir(['groupes',d.id,'messages'],g.nom);$('groupes').append(c)})}catch(e){$('groupes').textContent='Groupes indisponibles ('+e.code+')'}}
+$('ongletC').addEventListener('click',voirGroupes);
+$('nouveaugroupe').onclick=async()=>{$('creation').hidden=!$('creation').hidden;const z=$('choix');z.textContent='';
+for(const [id,x] of Object.entries(rels)){if(x.r.etat!=='ok')continue;const g=(await getDoc(doc(db,'users',id))).data();if(!g)continue;
+const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=id;l.append(c,' '+g.nom);z.append(l)}
+if(!z.children.length)z.textContent='Ajoute d’abord des contacts.'};
+$('creergroupe').onclick=async()=>{const nom=$('nomgroupe').value.trim(),me=auth.currentUser.uid,ch=[...$('choix').querySelectorAll('input:checked')].map(x=>x.value);
+if(!nom||!ch.length)return info('Donne un nom et choisis au moins un membre.');
+try{await addDoc(collection(db,'groupes'),{nom,membres:[me,...ch],admin:me});$('nomgroupe').value='';$('creation').hidden=true;info('Groupe créé ✅');voirGroupes()}catch(e){info('Création impossible ('+e.code+')')}};
+let rels={},tous=[];
+const cacher=()=>$('recherche').hidden=true;
+async function chercher(){$('discussions').hidden=$('annuaire').hidden=$('reglages').hidden=true;$('recherche').hidden=false;$('q').value='';$('resultats').textContent='…';
+try{tous=(await getDocs(collection(db,'users'))).docs.map(d=>({uid:d.id,...d.data()})).filter(x=>x.uid!==auth.currentUser.uid);montrer()}catch(e){$('resultats').textContent='Recherche impossible ('+e.code+')'}}
+function montrer(){const q=$('q').value.trim().toLowerCase().replace('@',''),n=q.replace(/\s/g,'');
+const l=q?tous.filter(g=>g.nom.toLowerCase().includes(q)||(g.handle||'').includes(q)||g.pseudo===n):tous.filter(g=>!rels[g.uid]).slice(0,3);
+const z=$('resultats');z.innerHTML='';const t=document.createElement('h3');t.textContent=q?'Résultats ('+l.length+')':'Suggestions';z.append(t);
+l.forEach(g=>{const c=document.createElement('div'),a=document.createElement('span'),x=document.createElement('span'),p=document.createElement('small'),rel=rels[g.uid];
+c.className='ligne';a.className='rond';avatar(a,g);x.textContent=g.nom;p.textContent=g.handle?'@'+g.handle:'';x.append(p);c.append(a,x);
+if(!rel)c.append(bouton('Ajouter',async()=>{const me=auth.currentUser.uid,membres=[me,g.uid].sort();await setDoc(doc(db,'relations',membres.join('_')),{membres,de:me,etat:'attente'});rels[g.uid]={r:{etat:'attente'}};montrer();info('Demande envoyée ✅')}));
+else if(rel.r.etat==='ok')c.append(bouton('Message',async()=>{cacher();ouvrir(['chats',rel.id,'messages'],g.nom+' 🔒',g,{ref:doc(db,'relations',rel.id),autre:g.uid})}));
+else p.textContent+=' · en attente';z.append(c)})}
+$('q').oninput=montrer;$('fermerrech').onclick=()=>{cacher();onglet(0)};
+['ongletD','ongletC','ongletP'].forEach(i=>$(i).addEventListener('click',cacher));
+$('monid').onclick=async()=>{const u=auth.currentUser;if($('handle').textContent!=='Choisir')return info('Ton identifiant est déjà choisi.');
+const h=(prompt('Choisis ton identifiant (3 à 20 : lettres, chiffres, _ ou .)')||'').trim().toLowerCase().replace('@','');if(!h)return;
+if(!/^[a-z0-9_.]{3,20}$/.test(h))return info('Identifiant non valide.');
+try{const lot=writeBatch(db);lot.set(doc(db,'handles',h),{uid:u.uid});lot.update(doc(db,'users',u.uid),{handle:h});await lot.commit();$('handle').textContent='@'+h;info('Identifiant enregistré ✅')}catch(e){info('Identifiant déjà pris.')}};document.querySelectorAll('[data-bientot]').forEach(x=>x.onclick=bientot);
+$('ouvrirsup').onclick=()=>{$('zonesup').hidden=!$('zonesup').hidden};['tel','video','micro'].forEach(i=>$(i).onclick=bientot);
+$('menu').onclick=()=>{if(!actuel)return bientot();$('actions').hidden=!$('actions').hidden};
+$('ecrire').onclick=()=>{if(!$('accueil').hidden)chercher()};$('plus').onclick=()=>{if(!$('accueil').hidden)onglet(2)};
+$('filtre').oninput=()=>{const f=$('filtre').value.toLowerCase();[...$('contacts').children].forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(f))};
+let chemin=['messages'];
+function ouvrir(c,titre,g,rel){
+actuel=rel;$('actions').hidden=true;['bloquer','signaler'].forEach(i=>delete $(i).dataset.ok);$('bloquer').textContent='Bloquer';$('signaler').textContent='Signaler';
+fermer();plein(true);chemin=c;if(g)avatar($('tete'),g);else $('tete').textContent='👥';info('');ecran('chat');$('titre').textContent=titre;$('texte').value='';
+const u=auth.currentUser;
+stop=onSnapshot(query(collection(db,...c),orderBy('date','desc'),limit(100)),s=>{
+$('liste').innerHTML='';let jour='';
+if(rel)s.docs.forEach(d=>{const t=d.data().date;if(t)marquer(c[1],t.toMillis())});
+s.docs.reverse().forEach(d=>{const m=d.data(),div=document.createElement('div'),b=document.createElement('b'),p=document.createElement('span'),h=document.createElement('small');
+div.className='m'+(m.uid===u.uid?' moi':'');b.textContent=m.nom;p.textContent=m.texte;
+h.textContent=m.date?m.date.toDate().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'…';
+div.append(b,p,h);const dt=m.date?m.date.toDate():new Date(),j=dt.toDateString();
+if(j!==jour){jour=j;const c=document.createElement('div');c.className='jour';c.textContent=j===new Date().toDateString()?'Aujourd’hui':dt.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});$('liste').append(c)}
+h.textContent=dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+(m.uid===u.uid?' ✓':'');
+if(m.uid!==u.uid){const av=document.createElement('span');av.className='mini';av.textContent=m.nom.charAt(0).toUpperCase();div.prepend(av)}if(m.image){const i=document.createElement('img');i.className='photo';i.src=m.image;i.alt='Image';i.onload=()=>$('liste').scrollTop=$('liste').scrollHeight;div.insertBefore(i,p)}$('liste').append(div)});
+$('liste').scrollTop=$('liste').scrollHeight},()=>info('Accès refusé.'))}
+async function envoyer(texte,image){
+const u=auth.currentUser,lot=writeBatch(db),m={uid:u.uid,nom:(u.displayName||'Anonyme').slice(0,40),texte,date:serverTimestamp()};
+if(image)m.image=image;
+lot.set(doc(collection(db,...chemin)),m);
+if(chemin[0]==='chats')lot.update(doc(db,'relations',chemin[1]),{dernier:serverTimestamp(),dernierPar:u.uid});
+await lot.commit()}
+$('image').onchange=async()=>{const f=$('image').files[0];$('image').value='';if(!f)return;
+try{info('');const img=await createImageBitmap(f),k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');
+c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+let q=.7,d=c.toDataURL('image/jpeg',q);while(d.length>300000&&q>.2){q-=.1;d=c.toDataURL('image/jpeg',q)}
+await envoyer('',d)}catch(e){alert('Image non envoyée.')}};
+$('envoi').onsubmit=async e=>{e.preventDefault();
+const t=$('texte').value.trim(),u=auth.currentUser;if(!t)return;$('texte').value='';
+try{await envoyer(t)}
+catch(err){info('Message non envoyé.');$('texte').value=t}};
+</script>
+</body>
+</html>
