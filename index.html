@@ -373,5 +373,24 @@ const t=$('texte').value.trim(),u=auth.currentUser;if(!t)return;$('texte').value
 try{await envoyer(t)}
 catch(err){info('Message non envoyé.');$('texte').value=t}};
 </script>
-</body>
+</body><style>
+#envoi{margin:0;padding:12px 10px;gap:8px;border:0;border-radius:0;background:#fff}
+#barre{flex:1;min-width:0;display:flex;align-items:center;gap:2px;height:52px;padding:0 6px;border:1.5px solid #1565d8;border-radius:26px}
+#barre #texte{font-size:14px;flex:1;min-width:0;border:0;background:none;box-shadow:none;padding:0;color:inherit}
+#envoi #joindre,#envoi #smiley,#envoi #micro{flex:none;width:30px;height:40px;padding:0;margin:0;background:none;box-shadow:none;display:flex;align-items:center;justify-content:center;color:#5b6784}
+#envoi #micro{color:#1565d8}#envoi #smiley{font-size:1.3rem}
+#envoi button[aria-label="Envoyer"]{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;width:76px;height:52px;padding:0;border-radius:20px;background:#1565d8;clip-path:none;color:#fff;font-size:1.1rem;font-weight:700}
+#menuj{bottom:74px;left:10px;border:0;box-shadow:0 4px 18px #0002}
+#menuj::after{content:"";position:absolute;bottom:-7px;left:22px;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+#menuj[hidden]{display:none}
+</style>
+<script>
+(()=>{const $=i=>document.getElementById(i),b=document.createElement('div');b.id='barre';
+$('envoi').insertBefore(b,$('joindre'));b.append($('joindre'),$('texte'),$('smiley'),$('micro'));
+$('texte').placeholder='Écrire un message';$('smiley').textContent='😀';
+const i=(p,w)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+$('joindre').innerHTML=i('<path d="M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/>',26);
+$('micro').innerHTML=i('<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>',27);
+document.querySelector('#envoi [aria-label="Envoyer"]').innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M3 3.5L22 12L3 20.500L6 13.500L13 12L6 10.500Z"/></svg>Go'})();
+</script>
 </html>
